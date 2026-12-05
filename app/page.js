@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import SignupPrivacyNotice from '../components/SignupPrivacyNotice'
 
 import BetaSignupNotice from '../components/BetaSignupNotice' // #47: removed when #11 (PR #41) merges
 import FictionalExampleNote from '../components/FictionalExampleNote'
@@ -380,6 +381,7 @@ function SubscribeForm() {
           <option>Autre</option>
         </select>
       </div>
+      <SignupPrivacyNotice />
       <button type="submit" disabled={loading}
         className="w-full py-3 rounded-xl bg-violet text-white text-sm font-medium
           hover:bg-violet-dark transition-colors disabled:opacity-60">
