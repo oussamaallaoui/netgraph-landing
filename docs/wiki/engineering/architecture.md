@@ -39,7 +39,7 @@ Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). In short:
 
 ## The `/essayer` route
 
-- **URL:** `/essayer` (« Essayer NetGraph »), public, linked from the landing page as a secondary « Essayer maintenant » link next to the beta signup (the signup section stays). French slug, consistent with the UI language. Not an ADR: a route can be renamed with a redirect.
+- **URL:** `/essayer` (« Essayer NetGraph »), public, linked from the landing page as « Essayer maintenant ». The `#beta` section shows the closed-signup notice, not a form. French slug, consistent with the UI language. Not an ADR: a route can be renamed with a redirect.
 - `app/essayer/page.js` is a **server component** that only exports `metadata` and renders one client component, `components/essayer/TryApp.js` (`'use client'`). That keeps the page's HTML static and all contact handling in the client.
 - One page with steps (import → request → results/introducers → draft), no sub-routes, so no contact state is ever put in a URL.
 
