@@ -7,3 +7,4 @@ One file per sprint, `sprint-N.md`, written by the Product Owner: sprint goal, c
 - [Sprint 3](sprint-3.md) (planned 2026-11-10 → 2026-11-16, closed 2026-11-08)
 - [Sprint 4](sprint-4.md) (2026-11-15 → 2026-11-29, closed 2026-11-22), with the Sprint 5 proposal
 - [Sprint 5](sprint-5.md) (planned 2026-11-22 → 2026-12-06, closed 2026-12-18)
+- [Sprint 6](sprint-6.md) (proposition, not approved)
