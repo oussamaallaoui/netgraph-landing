@@ -9,7 +9,7 @@ NetGraph handles personal data of two kinds of people: **users** (who signed up 
 - **Morocco: law 09-08** on the protection of personal data, supervised by the **CNDP** (Commission nationale de contrôle de la protection des données à caractère personnel). Processing personal data generally requires a declaration or authorisation from the CNDP before launch.
 - **EU: GDPR**, for users or contacts in the European Union.
 
-## Sprint 1: contacts never leave the device (as of 2026-10-27)
+## Contacts never leave the device (as of 2026-12-19)
 
 Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). On the public page `/essayer`:
 
@@ -43,9 +43,9 @@ Rules 2–4 below (ownership, second-degree consent, server-side deletion) apply
 
 ## Beta signups
 
-The landing page collects email, name, company and role (optional, 100 characters each), with a promise of "Données 100% privées". A privacy notice for the signup form is #12.
+The landing page shows the #47 notice (« Nous ne collectons aucune donnée pour l'instant. ») and has no signup field. It does not promise « Données 100% privées ». A privacy notice for a future signup form is #12.
 
-**What is stored (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).** One record per address in Upstash Redis (a third-party processor, connected to the Vercel project): `{ v: 1, email, name, company, role, date, source: 'landing' }`. Nothing else: no IP address, no user agent, no counter. The key is `signup:<email>` in production (`preview:signup:<email>` for tests on previews). No expiry yet: the retention period is a founder decision (#12).
+**What the route on `master` is written to store (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).** One record per address in Upstash Redis (a third-party processor, connected to the Vercel project): `{ v: 1, email, name, company, role, date, source: 'landing' }`. The key is `signup:<email>` in production (`preview:signup:<email>` for tests on previews). The landing page does not call this route. No production POST was observed at the Sprint 5 close, so this page does not say whether any signup is already stored. No expiry yet: the retention period is a founder decision (#12).
 
 - *To confirm by the founder and give to the legal reviewer:* the database **region** and whether **encryption at rest** is on (question on #11). If the region is wrong, recreate the database **before** the first real signup.
 

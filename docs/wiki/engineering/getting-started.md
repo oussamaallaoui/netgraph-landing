@@ -43,14 +43,12 @@ Signups then live in the server process and disappear when it stops. Without `SI
 | `npm run dev` | Development server with hot reload |
 | `npm run build` | Production build (run it before opening a PR) |
 | `npm start` | Serve the production build |
-| `npm test` | Unit tests (Vitest), once the Sprint 1 test-setup PR is merged |
-
-The test runner (Vitest 3.x) is added on Sprint 1 day 1 by dev-backend in a `chore/test-setup` PR. Until it's merged, `npm test` doesn't exist on `master`.
+| `npm test` | Unit tests (Vitest) |
 
 ## Trying the contact import locally
 
-`/essayer` (Sprint 1) runs entirely in your browser. Use **« Essayer avec des contacts d'exemple »** or `lib/fixtures/Connections.sample.csv`. If you test with your own LinkedIn export, keep it outside the repository (for example in `~/Downloads`) and never commit it.
+`/essayer` runs entirely in your browser. Use **« Essayer avec des contacts d'exemple »** or `lib/fixtures/Connections.sample.csv`. If you test with your own LinkedIn export, keep it outside the repository (for example in `~/Downloads`) and never commit it.
 
 ## Environment variables
 
-None are needed today. When storage is added, the variables are set in Vercel and pulled locally into `.env.local` (git-ignored). Never commit them.
+The try-it page needs none. The signup route on `master` uses the Upstash variables listed in [Deployment](deployment.md): `KV_REST_API_URL` and `KV_REST_API_TOKEN`, plus `VERCEL` and `VERCEL_ENV`. Locally, `SIGNUP_STORE=memory` selects the in-memory store. Those variables are set in Vercel. Never commit them, and never put real credentials in a local `.env*` file.

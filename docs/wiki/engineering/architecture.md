@@ -1,20 +1,20 @@
 # Architecture
 
-## Today (as of 2026-10-27, start of Sprint 1)
+## Today (as of 2026-12-19)
 
-A single Next.js app: the marketing landing page and a signup endpoint. Sprint 1 adds the public try-it page `/essayer`, which runs entirely in the browser.
+A single Next.js app: the marketing landing page, the try-it page `/essayer`, which runs entirely in the browser, and the signup endpoint. On `master`, that endpoint is still the #11 route. The landing page does not call it.
 
 ```
 Browser ──> Vercel (Next.js 14, App Router)
               ├─ app/page.js          landing page (client component)
               ├─ app/layout.js        metadata, global CSS
-              ├─ app/essayer/         Sprint 1: import → request → results → draft (client-side only)
+              ├─ app/essayer/         import → request → results → draft (client-side only)
               └─ app/api/subscribe    POST: beta signup (GET removed, #10)
                     └─ lib/signups.js addSignup ──> lib/redis.js getRedis ──HTTPS (REST)──> Upstash Redis (#11, ADR 0003)
                          one key per address, SET NX:  signup:<email>  (preview:signup:…, local:signup:… elsewhere)
                          locally with SIGNUP_STORE=memory: lib/memoryRedis.js (in-process, lost on restart)
 
-Inside the browser, on /essayer (Sprint 1, phone contacts since #9):
+Inside the browser, on /essayer (phone contacts since #9):
   Connections.csv ──> lib/linkedin.js ──────────────┐
   contacts .vcf ────> lib/vcard.js (+ lib/phone.js) ─┴─> lib/merge.js withImport ──> lib/store.js (IndexedDB, this device only:
                                                         one list per source, ADR 0002)
@@ -27,7 +27,7 @@ Inside the browser, on /essayer (Sprint 1, phone contacts since #9):
 - **Styling:** Tailwind tokens in `tailwind.config.js` (`ink`, `slate`, `mist`, `violet`, `signal`), matching the [design system](../design/design-system.md).
 - **Hosting:** Vercel, see [Deployment](deployment.md). Every merge to `master` is public immediately, so each story must be presentable on its own when merged.
 
-## Local-first contacts (Sprint 1)
+## Local-first contacts
 
 Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). In short:
 
@@ -43,7 +43,7 @@ Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). In short:
 - `app/essayer/page.js` is a **server component** that only exports `metadata` and renders one client component, `components/essayer/TryApp.js` (`'use client'`). That keeps the page's HTML static and all contact handling in the client.
 - One page with steps (import → request → results/introducers → draft), no sub-routes, so no contact state is ever put in a URL.
 
-## Code layout (Sprint 1)
+## Code layout
 
 ```
 app/essayer/page.js          server component: metadata + <TryApp/>
@@ -92,15 +92,15 @@ lib/                         pure functions, no React, no DOM (except store.js)
 ## Tests
 
 - **Runner:** [Vitest](https://vitest.dev/) **3.x** (`vitest@^3.2`), dev dependency, `npm test` = `vitest run`. Vitest 4+ requires Node 22; we are on Node 20 (`.nvmrc`), so stay on 3.x until we move Node.
-- **Scope:** unit tests for everything in `lib/`, next to the code (`lib/match.test.js`). `lib/store.js` is tested with `fake-indexeddb` (dev dependency) so the deletion path is checked automatically. No component tests this sprint (no jsdom/Testing Library): UI is checked by QA on the preview.
+- **Scope:** unit tests for everything in `lib/`, next to the code (`lib/match.test.js`). `lib/store.js` is tested with `fake-indexeddb` (dev dependency) so the deletion path is checked automatically. There is no jsdom: UI is checked by QA on a local production build, and on the preview when the story needs Vercel.
 - **Quality bar for matching:** `lib/match.reference.test.js` runs every request in `lib/fixtures/reference-requests.js` against the sample contacts and fails if an expected person is missing from the top 3. A 5,000-contact synthetic set checks the time budget; `lib/merge.test.js` checks that 30,000 LinkedIn + 5,000 phone contacts merge in under 200 ms.
-- **Set up on day 1 by dev-backend** in a small `chore/test-setup` PR (Vitest, `npm test`, shared fixtures, `lib/types.js`). It changes nothing visible on production, so the founder can merge it the same day and both devs branch from it.
+- **Runner:** Vitest 3.x, already on `master`. `npm test` runs the suite once.
 
 ## Dependencies
 
 **Runtime:** `@upstash/redis` (MIT, pinned to an exact version), since #11, for beta signups only; imported by `lib/redis.js` alone ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).
 
-Sprint 1 adds **no runtime dependency**. Dev dependencies only: `vitest` (test runner) and `fake-indexeddb` (tests for `lib/store.js`).
+Dev dependencies include `vitest` (test runner) and `fake-indexeddb` (tests for `lib/store.js`).
 
 - **CSV parsing:** a small in-house parser (`lib/csv.js`, quotes, escaped quotes, commas and newlines inside quotes, CRLF, BOM). LinkedIn's file is a single, simple format; a ~60-line tested function is less to audit than a library. If real exports break it, Papa Parse (MIT, no dependencies) is the fallback, with a tech lead review.
 - **IndexedDB:** no `idb` wrapper; the three functions we need fit in `lib/store.js`.
@@ -108,19 +108,19 @@ Sprint 1 adds **no runtime dependency**. Dev dependencies only: `vitest` (test r
 
 ## Where it's going
 
-Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). The likely shape after Sprint 1:
+Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). The later shape, not shipped yet:
 
 - **Storage:** Upstash Redis for beta signups (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). A relational database (Postgres) once there are users and server-side data.
 - **Auth:** user accounts (#13) before anything about contacts is stored server-side (sync across devices, second-degree paths). This supersedes the earlier "accounts before any contact import" line: local-first import ships first (ADR 0001).
 - **Contacts on the server (later):** owned by the user who imported them, minimal fields, encrypted at rest, deletable. A new ADR will supersede 0001. See [Data and privacy](../compliance/data-privacy.md).
-- **Matching:** pure, testable functions (Sprint 1); link strength and path-finding when interaction data and opted-in second-degree contacts exist.
+- **Matching:** pure, testable functions today; link strength and path-finding when interaction data and opted-in second-degree contacts exist.
 - **Agent:** produces suggestions and drafts only; nothing is sent automatically.
 
 ## Repository layout
 
 ```
 app/                 pages and API routes (Next.js App Router)
-components/          shared React components (Sprint 1: components/essayer/)
+components/          shared React components, including components/essayer/
 lib/                 pure logic and browser storage wrapper, with *.test.js next to it
 public/              static files
 docs/wiki/           this wiki

@@ -1,24 +1,31 @@
 # Known issues
 
-As of 2026-11-15. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
+As of 2026-12-19. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
 
 ## Security and privacy
 
+### `/api/subscribe` on `master` (as of 2026-12-19)
+
+- The landing page shows the #47 notice and does not call `/api/subscribe`.
+- `POST /api/subscribe` on `master` is the #11 route. It is written to validate the body and store a new signup in Upstash Redis ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)), then answer `200 {"success":true}`. An address already stored gets the same status and the same body, and nothing is written.
+- No production POST was observed at the Sprint 5 close. This page does not say that a signup sent by hand is already stored.
+- `GET` and `HEAD` answer `405`.
+
 ### Fixed in #11 (Sprint 4)
 
-- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. They are now stored in Upstash Redis ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).
-- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. It now answers exactly like a new signup (`200 {"success":true}`, same headers and body) and writes nothing; the form no longer has a « déjà inscrit » screen.
+- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. #11 changed the route to store them in Upstash Redis.
+- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. #11 made a new address and an existing one get the same `200 {"success":true}`.
 
 ### No rate limit on signups (accepted for the beta, #11)
 
-Anyone can send many signups with invented addresses and fill the database. Advanced anti-spam is out of scope of #11; the PO opens a story if it happens.
+The route on `master` can still receive a direct POST. A rate limit was not part of #11.
 
 ### Fixed in #10 (Sprint 3)
 
 - **The subscriber list was public.** `GET /api/subscribe` returned every subscriber's email, name, company and role. The `GET` handler is removed: `GET` and `HEAD` now answer `405`, and there is no list in the app. Since #11 the founder reads them in the Upstash console (see [Data and privacy](../compliance/data-privacy.md)).
 - **Emails were written to the logs.** The route no longer logs anything about a subscriber. A storage failure logs one fixed line, never the error itself (`subscribe: save failed EROFS` then; since #11 the value is one of `config`, `upstash`, `network`, `unknown`), and a malformed body is rejected (`400`) without its parse error (which quoted part of the body) ever reaching the logs.
 
-## Limitations by design (Sprint 1, local-first)
+## Limitations by design (local-first)
 
 See [ADR 0001](../../adr/0001-local-first-contacts.md). These are accepted, not bugs:
 
@@ -90,6 +97,5 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
-- `app/api/subscribe/route.js` is **unchanged**: it still fails in production (read-only filesystem, see « Blocking » above) and stores nothing, but nothing calls it.
-- The old `SubscribeForm` function stays in `app/page.js`, unused, on purpose (so PRs #41 and #43 merge cleanly).
-- **#11 (PR #41) restores the form:** it puts `<SubscribeForm />` back in the card, deletes `BetaSignupNotice` and its test, the `#47` import line and this section, and sets the hero badge, hero button and section title back to the signup wording (checklist on #11).
+- The page does not call `/api/subscribe`. The route on `master` is described in « `/api/subscribe` on `master` » above. It is not the old read-only-filesystem failure.
+- `SubscribeForm` is no longer imported by `app/page.js`. Restoring the form is a founder decision, together with #12.
