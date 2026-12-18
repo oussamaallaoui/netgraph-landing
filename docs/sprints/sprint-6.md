@@ -238,6 +238,10 @@ Ce découpage porte seulement sur le défaut recommandé. Le formulaire et #12 n
 5. Un agent navigateur à la fois, dans son propre onglet et sur son propre port, jamais le `localhost:3000` du fondateur.
 6. Un agent interrompu est relancé à neuf depuis le commentaire « où j’en suis » de son issue. Les agents éditent GitHub avec `gh api -X PATCH`.
 
+## Décisions du fondateur (2026-12-19)
+
+Le « go » retient le défaut des questions 1, 3 et 4. Les questions 2 et 5 à 10 restent ouvertes et ne bloquent pas les rangs 1 à 4. #11 reste fermée. L’adresse du pied de page est retirée tant que la boîte n’est pas confirmée.
+
 ## Questions ouvertes pour le fondateur
 
 1. **Inscriptions :** gardez-vous l’avis #47, avec une API qui refuse les nouvelles inscriptions (défaut recommandé), ou rétablissez-vous le formulaire avec #12 ?
