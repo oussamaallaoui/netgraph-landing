@@ -93,7 +93,9 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 - ~~The footer still says "© 2025".~~ Fixed in #34 (Sprint 5): the footer says « NetGraph © 2026 ».
 - ~~The landing page demo and testimonials use **real company names** (McKinsey, CIH Bank, Deloitte, BMCE Capital, Attijariwafa, OCP Group) with invented quotes attributed to people at those firms.~~ Fixed in #34 (Sprint 5): the demo, the ranked results and the agent card use only invented companies (Quartzia Conseil, Banque Zélia, Audivia, Nordacap, Banque Tamsa, Phosfora, Fonds Iléa), each with « Exemple fictif — noms et entreprises inventés » under it, and the testimonials section is removed until real quotes are collected with written consent. The names were not checked against a company register.
 
-## Beta signups closed until #11 (#47)
+## Beta signups closed (#47)
+
+#11 is already on `master`. The landing page stays closed by the #47 notice.
 
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
