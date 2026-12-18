@@ -19,10 +19,10 @@ const inter = localFont({
 
 export const metadata = {
   title: 'NetGraph — Votre réseau a plus de valeur que vous ne le pensez',
-  description: 'Dites ce que vous cherchez : NetGraph trouve, parmi vos contacts et les contacts de vos contacts, qui peut vous aider — et qui peut vous le présenter.',
+  description: 'Dites ce que vous cherchez : NetGraph trouve, parmi les contacts que vous avez importés, qui peut vous aider — et qui peut vous le présenter.',
   openGraph: {
     title: 'NetGraph',
-    description: 'Trouvez qui peut vous aider dans votre réseau, à deux contacts près',
+    description: 'Trouvez qui peut vous aider parmi vos contacts, et envoyez vous-même le message.',
     type: 'website',
   },
 }
