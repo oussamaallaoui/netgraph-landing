@@ -1,8 +1,9 @@
-# Sprint 6 — proposition
+# Sprint 6
 
-> **Proposition du Product Owner, en attente d’approbation du fondateur.** Aucune issue GitHub n’existe encore pour le travail nouveau. Les brouillons ci-dessous ne sont pas créés. Le Sprint 6 n’est pas commencé. Approuver ce périmètre approuve aussi les phrases de remplacement écrites ci-dessous. Une autre phrase se dit avant l’approbation, pas pendant le code.
+> **Approuvé le 2026-12-19.** Le fondateur a répondu « go » après la fusion de la proposition ([PR #61](https://github.com/oussamaallaoui/netgraph-landing/pull/61)). Ce « go » retient le défaut recommandé : garder l’avis #47, refuser les nouvelles inscriptions, aligner la page d’accueil et le libellé de `/essayer` sur les phrases écrites ci-dessous, et mettre le wiki à jour. L’exemple fictif illustre `/essayer` aujourd’hui. La boîte `contact@netgraph.app` n’a pas été confirmée, donc l’adresse sort du pied de page. #11 reste fermée ; le refus de l’API est la nouvelle issue #62. Milestone : [Sprint 6](https://github.com/oussamaallaoui/netgraph-landing/milestone/6).
 
-**Dates (à confirmer) :** à partir du jour où le fondateur approuve le périmètre, pour une semaine. *Hypothèse : `docs/TEAM.md` décrit une boucle d’une semaine. La story 2 est M, plus grande que les stories de copie du Sprint 5, donc la semaine est plus juste que pour le Sprint 5.*
+- **Dates :** 2026-12-19 → 2026-12-26
+- **Team:** dev-frontend, dev-backend, qa-engineer (+ tech lead review, PO)
 
 **Faits utilisés (vérifiés sur `master` au 2026-12-18, Europe/Paris) :**
 
@@ -12,7 +13,7 @@
 - `/essayer` cherche seulement les contacts importés par le visiteur, rédige un message que l’utilisateur envoie lui-même, n’affiche jamais le score (`lib/types.js`), et garde les contacts sur l’appareil (ADR 0001). Le regroupement se fait sur le nom (au moins deux mots, une seule personne de chaque côté), pas sur le numéro (`lib/merge.js`). `connectedOn` n’est pas lu par `lib/match.js`.
 - Wiki périmé : roadmap datée 2026-10-27, `known-issues.md` contradictoire sur #11, `data-privacy.md` parle encore de « Données 100% privées », glossaire qui décrit la beta comme gratuite pour les 100 premiers, architecture encore datée du début du Sprint 1.
 
-**Choix que le fondateur n’a pas encore fait :** garder l’avis #47, ou rétablir le formulaire.
+**Choix du fondateur (2026-12-19) :** « go » sur le défaut. L’avis #47 reste. Le formulaire n’est pas rétabli.
 
 ## Recommandation sur les inscriptions
 
@@ -22,7 +23,7 @@
 
 Le défaut ci-dessus est la story 1. Le rétablissement du formulaire reste « en attente du fondateur ».
 
-## Objectif candidat
+## Objectif
 
 « Lire sur le site uniquement ce que NetGraph fait aujourd’hui, et voir les inscriptions fermées de façon cohérente entre la page et l’API — sans rétablir le formulaire. »
 
@@ -32,10 +33,10 @@ Le défaut ci-dessus est la story 1. Le rétablissement du formulaire reste « e
 
 | Rang | Issue | Story | Taille | Pourquoi ce rang |
 | --- | --- | --- | --- | --- |
-| 1 | draft | Refuser une inscription tant que les inscriptions ne sont pas ouvertes | S | Écart page / route le plus risqué. À apprendre tôt. L’équipe peut le finir seule. |
-| 2 | draft | Lire sur la page d’accueil ce que NetGraph fait aujourd’hui | M | Reste du but du Sprint 5, y compris l’exemple, les métadonnées et la carte agent. Le tech lead le taille M, pas S. |
-| 3 | draft | Voir depuis /essayer que les inscriptions ne sont pas encore ouvertes | XS | « Rejoindre la beta » contredit l’avis #47. |
-| 4 | draft *(tâche)* | Mettre le wiki à jour avec l’état réel de production | S | Amélioration 3 du Sprint 5. Pas une story utilisateur. |
+| 1 | [#62](https://github.com/oussamaallaoui/netgraph-landing/issues/62) | Refuser une inscription tant que les inscriptions ne sont pas ouvertes | S | Écart page / route le plus risqué. À apprendre tôt. L’équipe peut le finir seule. |
+| 2 | [#63](https://github.com/oussamaallaoui/netgraph-landing/issues/63) | Lire sur la page d’accueil ce que NetGraph fait aujourd’hui | M | Reste du but du Sprint 5, y compris l’exemple, les métadonnées et la carte agent. Le tech lead le taille M, pas S. |
+| 3 | [#64](https://github.com/oussamaallaoui/netgraph-landing/issues/64) | Voir depuis /essayer que les inscriptions ne sont pas encore ouvertes | XS | « Rejoindre la beta » contredit l’avis #47. |
+| 4 | [#65](https://github.com/oussamaallaoui/netgraph-landing/issues/65) *(tâche)* | Mettre le wiki à jour avec l’état réel de production | S | Amélioration 3 du Sprint 5. Pas une story utilisateur. |
 | — | [#12](https://github.com/oussamaallaoui/netgraph-landing/issues/12) | Comprendre comment mes données d’inscription sont utilisées | S (déjà construite, PR #43) | **En attente du fondateur.** Hors objectif. |
 | — | décision fondateur | Rétablir le formulaire d’inscription, avec #12 | M | **En attente du fondateur.** Hors objectif tant que les conditions manquent. |
 | — | [#36](https://github.com/oussamaallaoui/netgraph-landing/issues/36) | Vérifications du fondateur | tâche | **En attente du fondateur.** Dates dépassées. |
