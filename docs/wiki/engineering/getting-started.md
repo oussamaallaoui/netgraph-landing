@@ -28,13 +28,13 @@ npm run dev
 
 The site runs on http://localhost:3000.
 
-**Beta signup form locally.** Production and previews store signups in Upstash Redis with credentials only Vercel has. You don't need them: start the server with an in-memory store instead.
+**Signup route locally.** The landing page shows the #47 notice and has no signup form. The route on `master` is still the #11 POST route. Production and previews store signups in Upstash Redis with credentials only Vercel has. You don't need them to call the route locally: start the server with an in-memory store instead.
 
 ```bash
 SIGNUP_STORE=memory npm run dev                       # or: npm run build && SIGNUP_STORE=memory npm start
 ```
 
-Signups then live in the server process and disappear when it stops. Without `SIGNUP_STORE=memory` (and without credentials), `POST /api/subscribe` answers a clean `500 Erreur serveur` and logs `subscribe: save failed config`, which is how QA checks the error screen. `SIGNUP_STORE` is ignored on Vercel. Never put real credentials in a local `.env*` file, and use only fake addresses (`test+qa1@netgraph.test`).
+A signup posted to the route then lives in the server process and disappears when it stops. Without `SIGNUP_STORE=memory` (and without credentials), `POST /api/subscribe` answers a clean `500 Erreur serveur` and logs `subscribe: save failed config`. The page has no error screen for that response, because it does not call the route. `SIGNUP_STORE` is ignored on Vercel. Never put real credentials in a local `.env*` file, and use only fake addresses (`test+qa1@netgraph.test`). Do not POST to production.
 
 ## Scripts
 

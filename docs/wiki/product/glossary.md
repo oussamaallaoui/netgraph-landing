@@ -12,7 +12,7 @@ UI terms are in French, as they appear in the product.
 | **Chemin** (path) | The chain from the user to the person who can help. A two-step path is not shipped on `/essayer`. |
 | **Introducteur** (introducer) | A contact who works at a company named in the request, and who can make the introduction. `/essayer` shows this as « Qui peut vous présenter chez … ». |
 | **Force du lien** (link strength) | Not shipped on `/essayer`. The later product describes a relationship score. The try-it page never displays a score (`lib/types.js`). |
-| **Score d'une piste** | An internal match score. It is never displayed. |
+| **Score d'une piste** | An internal match score. `/essayer` never displays it. The homepage example on `master` still shows scores such as `86/100`. |
 | **Agent** | The part of the product that drafts a message. On `/essayer`, the visitor asks for the draft and sends it themselves. Choosing who to contact from exchange frequency, and choosing when, are not shipped. |
 | **Brouillon** (draft) | A message prepared for one contact, which the user can edit and send. |
 | **Rythme d'échange** | Not shipped on `/essayer`. The later product would use how often the user talks to a contact. |
