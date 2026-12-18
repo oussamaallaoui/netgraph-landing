@@ -1,18 +1,16 @@
 # Architecture
 
-## Today (as of 2026-10-27, start of Sprint 1)
+## Today (as of 2026-12-19)
 
-A single Next.js app: the marketing landing page and a signup endpoint. Sprint 1 adds the public try-it page `/essayer`, which runs entirely in the browser.
+A single Next.js app: the marketing landing page, the try-it page `/essayer`, which runs entirely in the browser, and a signup endpoint that refuses new signups.
 
 ```
 Browser ──> Vercel (Next.js 14, App Router)
               ├─ app/page.js          landing page (client component)
               ├─ app/layout.js        metadata, global CSS
               ├─ app/essayer/         Sprint 1: import → request → results → draft (client-side only)
-              └─ app/api/subscribe    POST: beta signup (GET removed, #10)
-                    └─ lib/signups.js addSignup ──> lib/redis.js getRedis ──HTTPS (REST)──> Upstash Redis (#11, ADR 0003)
-                         one key per address, SET NX:  signup:<email>  (preview:signup:…, local:signup:… elsewhere)
-                         locally with SIGNUP_STORE=memory: lib/memoryRedis.js (in-process, lost on restart)
+              └─ app/api/subscribe    POST: signups closed (#62), answers 403 and stores nothing
+                    storage code kept unused: lib/signups.js, lib/redis.js, Upstash Redis (#11, ADR 0003)
 
 Inside the browser, on /essayer (Sprint 1, phone contacts since #9):
   Connections.csv ──> lib/linkedin.js ──────────────┐

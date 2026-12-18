@@ -28,13 +28,7 @@ npm run dev
 
 The site runs on http://localhost:3000.
 
-**Beta signup form locally.** Production and previews store signups in Upstash Redis with credentials only Vercel has. You don't need them: start the server with an in-memory store instead.
-
-```bash
-SIGNUP_STORE=memory npm run dev                       # or: npm run build && SIGNUP_STORE=memory npm start
-```
-
-Signups then live in the server process and disappear when it stops. Without `SIGNUP_STORE=memory` (and without credentials), `POST /api/subscribe` answers a clean `500 Erreur serveur` and logs `subscribe: save failed config`, which is how QA checks the error screen. `SIGNUP_STORE` is ignored on Vercel. Never put real credentials in a local `.env*` file, and use only fake addresses (`test+qa1@netgraph.test`).
+**Beta signups locally.** Since #62, `POST /api/subscribe` answers `403` and stores nothing. A local check does not need `SIGNUP_STORE=memory` or Upstash credentials. Use only fake addresses (`test+qa1@netgraph.test`), and do not POST to production. `SIGNUP_STORE=memory` remains available for the unused storage code.
 
 ## Scripts
 

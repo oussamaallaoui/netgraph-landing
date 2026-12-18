@@ -1,22 +1,23 @@
 # Known issues
 
-As of 2026-11-15. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
+As of 2026-12-19. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
 
 ## Security and privacy
 
-### Fixed in #11 (Sprint 4)
+### Signups closed (#62)
 
-- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. They are now stored in Upstash Redis ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).
-- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. It now answers exactly like a new signup (`200 {"success":true}`, same headers and body) and writes nothing; the form no longer has a « déjà inscrit » screen.
+- **The landing page says nothing is collected, and the API now agrees.** `POST /api/subscribe` answers `403` `{"error":"Les inscriptions ne sont pas encore ouvertes."}` for every body within the 10 KB limit. It does not read the address, does not write to Upstash, and does not log the body. A body over 10 KB still answers `400` `{"error":"Requête invalide"}`. `GET` and `HEAD` still answer `405`.
+- The storage code from #11 ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)) stays in the repo, unused, for a later reopening. Existing keys, if any, are not deleted by this change. No production POST was sent to find out whether any exist.
 
-### No rate limit on signups (accepted for the beta, #11)
+### Fixed in #11 (Sprint 4), then closed again by #62
 
-Anyone can send many signups with invented addresses and fill the database. Advanced anti-spam is out of scope of #11; the PO opens a story if it happens.
+- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. #11 stored them in Upstash Redis. Since #62 the route no longer writes.
+- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. #11 made a new address and an existing one get the same `200 {"success":true}`. Since #62 neither case is stored, and both get the same `403`.
 
 ### Fixed in #10 (Sprint 3)
 
-- **The subscriber list was public.** `GET /api/subscribe` returned every subscriber's email, name, company and role. The `GET` handler is removed: `GET` and `HEAD` now answer `405`, and there is no list in the app. Since #11 the founder reads them in the Upstash console (see [Data and privacy](../compliance/data-privacy.md)).
-- **Emails were written to the logs.** The route no longer logs anything about a subscriber. A storage failure logs one fixed line, never the error itself (`subscribe: save failed EROFS` then; since #11 the value is one of `config`, `upstash`, `network`, `unknown`), and a malformed body is rejected (`400`) without its parse error (which quoted part of the body) ever reaching the logs.
+- **The subscriber list was public.** `GET /api/subscribe` returned every subscriber's email, name, company and role. The `GET` handler is removed: `GET` and `HEAD` still answer `405`, and there is no list in the app.
+- **Emails were written to the logs.** The route still logs nothing about a caller. Since #62 a malformed body within the size limit gets the same `403` as any other POST, and that body is not logged.
 
 ## Limitations by design (Sprint 1, local-first)
 
@@ -90,6 +91,5 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
-- `app/api/subscribe/route.js` is **unchanged**: it still fails in production (read-only filesystem, see « Blocking » above) and stores nothing, but nothing calls it.
-- The old `SubscribeForm` function stays in `app/page.js`, unused, on purpose (so PRs #41 and #43 merge cleanly).
-- **#11 (PR #41) restores the form:** it puts `<SubscribeForm />` back in the card, deletes `BetaSignupNotice` and its test, the `#47` import line and this section, and sets the hero badge, hero button and section title back to the signup wording (checklist on #11).
+- Since #62, `POST /api/subscribe` refuses new signups. The page still does not call it.
+- `SubscribeForm` is no longer imported by `app/page.js`. The component files stay in the repo, unused, until a founder decision reopens signups together with #12.
