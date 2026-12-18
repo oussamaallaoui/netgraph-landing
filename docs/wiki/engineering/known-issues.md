@@ -92,4 +92,4 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
 - Since #62, `POST /api/subscribe` refuses new signups. The page still does not call it.
-- `SubscribeForm` is no longer imported by `app/page.js`. The component files stay in the repo, unused, until a founder decision reopens signups together with #12.
+- `app/page.js` still imports `SubscribeForm` and does not render it. The `#beta` card shows only the notice. The form files stay in the repo until a founder decision reopens signups together with #12.

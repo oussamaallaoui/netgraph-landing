@@ -105,6 +105,18 @@ describe('POST /api/subscribe while signups are closed', () => {
       'content-length': String(11 * 1024),
     })
     expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'Requête invalide' })
+    expect(getRedis).not.toHaveBeenCalled()
+  })
+
+  it('refuses a body of exactly 10 KB and rejects one byte more', async () => {
+    const exact = await post('a'.repeat(10 * 1024))
+    expect(exact.status).toBe(403)
+    expect(await exact.text()).toBe(CLOSED)
+    const over = await post('a'.repeat(10 * 1024 + 1))
+    expect(over.status).toBe(400)
+    expect(await over.json()).toEqual({ error: 'Requête invalide' })
+    expect(store.redis.dump().size).toBe(0)
     expect(getRedis).not.toHaveBeenCalled()
   })
 })
