@@ -88,7 +88,7 @@ function RequestGraph() {
                   {n.label}
                 </text>
                 <text x={n.x} y={n.y + 11} textAnchor="middle" fontSize={9}
-                  fill={isResult ? 'rgba(255,255,255,.85)' : '#6B7280'} className="font-sans">
+                  fill={isResult ? '#fff' : '#5A5A6E'} className="font-sans">
                   {n.org}
                 </text>
               </g>
@@ -197,7 +197,8 @@ export default function LandingPage() {
             </Link>
             <a href="#beta"
               className="whitespace-nowrap px-4 py-1.5 rounded-lg bg-violet text-white text-sm font-medium
-                hover:bg-violet-dark transition-colors">
+                hover:bg-violet-dark transition-colors
+                focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet">
               Beta
             </a>
           </div>
@@ -225,7 +226,8 @@ export default function LandingPage() {
             <a href="#beta"
               className="flex items-center justify-center gap-2 w-full px-6 py-4 rounded-2xl
                 bg-violet text-white font-medium text-base hover:bg-violet-dark
-                transition-all hover:shadow-lg hover:shadow-violet/20">
+                transition-all hover:shadow-lg hover:shadow-violet/20
+                focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet">
               Les inscriptions ouvrent bientôt
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -334,7 +336,7 @@ export default function LandingPage() {
               },
             ].map((step, i) => (
               <div key={i} className="relative">
-                <div className="text-xs font-medium text-violet/50 mb-3">{step.n}</div>
+                <div className="text-xs font-medium text-violet mb-3">{step.n}</div>
                 <div className="w-10 h-10 rounded-xl bg-violet-light flex items-center justify-center mb-3">{step.icon}</div>
                 <h3 className="font-semibold text-ink text-sm mb-2">{step.title}</h3>
                 <p className="text-slate text-sm leading-relaxed">{step.desc}</p>
