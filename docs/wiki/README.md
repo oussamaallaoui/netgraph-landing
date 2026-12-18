@@ -30,7 +30,7 @@ Everything the team needs to know about NetGraph, kept next to the code. Pages a
 ## Team
 
 - [Team and sprint workflow](../TEAM.md): roles, sprint loop, definition of done
-- Sprint notes: [`docs/sprints/`](../sprints/), current: [Sprint 1](../sprints/sprint-1.md)
+- Sprint notes: [`docs/sprints/`](../sprints/), last closed: [Sprint 5](../sprints/sprint-5.md) (2026-12-18). No Sprint 6 is planned yet.
 
 ## Editing the wiki
 
