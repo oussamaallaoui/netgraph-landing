@@ -138,8 +138,8 @@ export default function TryApp() {
             <span className="font-semibold tracking-tight text-ink">NetGraph</span>
             <span className="sr-only">, retour à l&apos;accueil</span>
           </Link>
-          <Link href="/#beta" className={`${TOUCH} gap-1 text-sm ${LINK}`}>
-            Rejoindre la beta <Arrow />
+          <Link href="/#beta" className={`${TOUCH} min-w-0 gap-1 text-right text-sm leading-tight ${LINK}`}>
+            Les inscriptions ouvrent bientôt <Arrow />
           </Link>
         </div>
       </header>
