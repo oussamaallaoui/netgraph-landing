@@ -2,16 +2,16 @@
 
 ## Today (as of 2026-12-19)
 
-A single Next.js app: the marketing landing page, the try-it page `/essayer`, which runs entirely in the browser, and the signup endpoint. On `master`, that endpoint is still the #11 route. The landing page does not call it.
+A single Next.js app: the marketing landing page, the try-it page `/essayer`, which runs entirely in the browser, and a signup endpoint that refuses new signups. The landing page does not call it.
 
 ```
 Browser ──> Vercel (Next.js 14, App Router)
               ├─ app/page.js          landing page (client component)
               ├─ app/layout.js        metadata, global CSS
               ├─ app/essayer/         import → request → results → draft (client-side only)
-              └─ app/api/subscribe    POST: beta signup (GET removed, #10)
-                    └─ lib/signups.js addSignup ──> lib/redis.js getRedis ──HTTPS (REST)──> Upstash Redis (#11, ADR 0003)
-                         one key per address, SET NX:  signup:<email>  (preview:signup:…, development:signup:…, local:signup:… elsewhere)
+              └─ app/api/subscribe    POST: signups closed (#62), answers 403 and stores nothing
+                    storage code kept unused: lib/signups.js, lib/redis.js, Upstash Redis (#11, ADR 0003)
+                         key shape if signups reopen: signup:<email>  (preview:signup:…, development:signup:…, local:signup:… elsewhere)
                          locally with SIGNUP_STORE=memory: lib/memoryRedis.js (in-process, lost on restart)
 
 Inside the browser, on /essayer (phone contacts since #9):
@@ -98,7 +98,7 @@ lib/                         pure functions, no React, no DOM (except store.js)
 
 ## Dependencies
 
-**Runtime:** `@upstash/redis` (MIT, pinned to an exact version), since #11, for beta signups only; imported by `lib/redis.js` alone ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).
+**Runtime:** `@upstash/redis` (MIT, pinned to an exact version), since #11, for beta signups; imported by `lib/redis.js` alone ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). Since #62 the signup route does not call it.
 
 Dev dependencies include `vitest` (test runner) and `fake-indexeddb` (tests for `lib/store.js`).
 
@@ -108,7 +108,7 @@ Dev dependencies include `vitest` (test runner) and `fake-indexeddb` (tests for 
 
 ## Where it's going
 
-Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). Upstash Redis for beta signups is already on `master` (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). The later shape, not shipped yet:
+Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). Upstash Redis for beta signups is already on `master` (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). Since #62 the signup route does not write to it; the client stays in the repo unused. The later shape, not shipped yet:
 
 - **Storage:** a relational database (Postgres) once there are users and server-side data.
 - **Auth:** user accounts (#13) before anything about contacts is stored server-side (sync across devices, second-degree paths). This supersedes the earlier "accounts before any contact import" line: local-first import ships first (ADR 0001).

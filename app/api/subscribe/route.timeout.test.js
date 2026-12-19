@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // no network, no credentials (the URL and token are obviously fake placeholders).
 //
 // Why this test exists (#11, tech lead review of PR #41): in @upstash/redis 1.41.0 a plain
-// AbortSignal that fires is turned into a fake 200 with `result: null`, so SET … NX would read
-// as « already signed up » and the route would answer 200 without saving. lib/redis.js passes
-// the signal as a function, so a timeout must end in a 500, never a 200.
+// AbortSignal that fires is turned into a fake 200 with `result: null`. Since #62 the route
+// does not call Redis. The second case still checks that lib/redis.js passes the signal as a
+// function, so the unused client rejects with the TimeoutError itself.
 
 const { POST } = await import('./route.js')
 const { resetRedisForTests } = await import('../../../lib/redis.js')
@@ -54,17 +54,13 @@ afterEach(() => {
 })
 
 describe('POST /api/subscribe when Redis does not answer in time', () => {
-  it('answers 500 « network », never 200, and does not retry the timed-out request', async () => {
+  it('refuses the signup without calling Redis, even when Redis would hang', async () => {
     const res = await post(JSON.stringify({ email: 'test+qa1@netgraph.test', name: 'Sara Démo' }))
 
-    expect(AbortSignal.timeout).toHaveBeenCalledWith(3000)
-    expect(res.status).toBe(500)
-    expect(await res.text()).toBe('{"error":"Erreur serveur"}')
-    expect(fetchCalls).toHaveLength(1)
-    expect(fetchCalls[0].signal).toBeInstanceOf(AbortSignal)
-
-    const logged = spies.flatMap((s) => s.mock.calls)
-    expect(logged).toEqual([['subscribe: save failed', 'network']])
+    expect(res.status).toBe(403)
+    expect(await res.text()).toBe('{"error":"Les inscriptions ne sont pas encore ouvertes."}')
+    expect(fetchCalls).toHaveLength(0)
+    expect(spies.flatMap((s) => s.mock.calls)).toEqual([])
   })
 
   it('the client rejects with the TimeoutError itself, never a fake result', async () => {

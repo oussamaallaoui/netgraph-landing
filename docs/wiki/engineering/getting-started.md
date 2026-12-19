@@ -28,13 +28,7 @@ npm run dev
 
 The site runs on http://localhost:3000.
 
-**Signup route locally.** The landing page shows the #47 notice and has no signup form. The route on `master` is still the #11 POST route. On production and previews, the route is written to store signups in Upstash Redis. Those credentials are only on Vercel. No production POST was observed at the Sprint 5 close. You don't need them to call the route locally: start the server with an in-memory store instead.
-
-```bash
-SIGNUP_STORE=memory npm run dev                       # or: npm run build && SIGNUP_STORE=memory npm start
-```
-
-A signup posted to the route then lives in the server process and disappears when it stops. Without `SIGNUP_STORE=memory` (and without credentials), `POST /api/subscribe` answers a clean `500 Erreur serveur` and logs `subscribe: save failed config`. The page has no error screen for that response, because it does not call the route. `SIGNUP_STORE` is ignored on Vercel. Never put real credentials in a local `.env*` file, and use only fake addresses (`test+qa1@netgraph.test`). Do not POST to production.
+**Beta signups locally.** The landing page shows the #47 notice and has no signup form. Since #62, `POST /api/subscribe` answers `403` `{"error":"Les inscriptions ne sont pas encore ouvertes."}` and stores nothing. A local check does not need `SIGNUP_STORE=memory` or Upstash credentials. Those credentials are only on Vercel. `SIGNUP_STORE=memory` remains available for the unused storage code. `SIGNUP_STORE` is ignored on Vercel. Never put real credentials in a local `.env*` file, and use only fake addresses (`test+qa1@netgraph.test`). Do not POST to production.
 
 ## Scripts
 
@@ -51,4 +45,4 @@ A signup posted to the route then lives in the server process and disappears whe
 
 ## Environment variables
 
-The try-it page needs none. The signup route on `master` uses the Upstash variables listed in [Deployment](deployment.md): `KV_REST_API_URL` and `KV_REST_API_TOKEN`, plus `VERCEL` and `VERCEL_ENV`. Locally, `SIGNUP_STORE=memory` selects the in-memory store. Those variables are set in Vercel. Never commit them, and never put real credentials in a local `.env*` file.
+The try-it page needs none. Since #62, `POST /api/subscribe` does not call Redis, so a local refusal does not need the Upstash variables. The unused storage code still names the variables listed in [Deployment](deployment.md): `KV_REST_API_URL` and `KV_REST_API_TOKEN`, plus `VERCEL` and `VERCEL_ENV`. Locally, `SIGNUP_STORE=memory` selects the in-memory store for that unused code. Those variables are set in Vercel. Never commit them, and never put real credentials in a local `.env*` file.

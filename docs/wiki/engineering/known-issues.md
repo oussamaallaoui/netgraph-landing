@@ -4,26 +4,22 @@ As of 2026-12-19. Each item should have a GitHub issue; items without one are fl
 
 ## Security and privacy
 
-### `/api/subscribe` on `master` (as of 2026-12-19)
+### Signups closed (#62)
 
 - The landing page shows the #47 notice and does not call `/api/subscribe`.
-- `POST /api/subscribe` on `master` is the #11 route. It is written to validate the body and store a new signup in Upstash Redis ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)), then answer `200 {"success":true}`. An address already stored gets the same status and the same body, and nothing is written.
-- No production POST was observed at the Sprint 5 close. This page does not say that a signup sent by hand is already stored.
-- `GET` and `HEAD` answer `405`.
+- **The landing page says nothing is collected, and the API now agrees.** `POST /api/subscribe` answers `403` `{"error":"Les inscriptions ne sont pas encore ouvertes."}` for every body within the 10 KB limit. It does not read the address, does not write to Upstash, and does not log the body. A body over 10 KB still answers `400` `{"error":"Requête invalide"}`. `GET` and `HEAD` still answer `405`.
+- The storage code from #11 ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)) stays in the repo, unused, for a later reopening. Existing keys, if any, are not deleted by this change. No production POST was observed at the Sprint 5 close, and none was sent to find out whether any exist.
+- The route can still receive a direct POST. That POST gets the same `403`. A rate limit was not part of #11, and the closed route does not store what it receives.
 
-### Fixed in #11 (Sprint 4)
+### Fixed in #11 (Sprint 4), then closed again by #62
 
-- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. #11 changed the route to store them in Upstash Redis.
-- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. #11 made a new address and an existing one get the same `200 {"success":true}`.
-
-### No rate limit on signups (accepted for the beta, #11)
-
-The route on `master` can still receive a direct POST. A rate limit was not part of #11.
+- **The beta signup form failed in production.** Signups were written to `subscribers.json` on Vercel's read-only filesystem. #11 stored them in Upstash Redis. Since #62 the route no longer writes.
+- **« Déjà inscrit » told anyone whether an address signed up.** The route answered `409` for an existing address. #11 made a new address and an existing one get the same `200 {"success":true}`. Since #62 neither case is stored, and both get the same `403`.
 
 ### Fixed in #10 (Sprint 3)
 
-- **The subscriber list was public.** `GET /api/subscribe` returned every subscriber's email, name, company and role. The `GET` handler is removed: `GET` and `HEAD` now answer `405`, and there is no list in the app. Since #11 the founder reads them in the Upstash console (see [Data and privacy](../compliance/data-privacy.md)).
-- **Emails were written to the logs.** The route no longer logs anything about a subscriber. A storage failure logs one fixed line, never the error itself (`subscribe: save failed EROFS` then; since #11 the value is one of `config`, `upstash`, `network`, `unknown`), and a malformed body is rejected (`400`) without its parse error (which quoted part of the body) ever reaching the logs.
+- **The subscriber list was public.** `GET /api/subscribe` returned every subscriber's email, name, company and role. The `GET` handler is removed: `GET` and `HEAD` still answer `405`, and there is no list in the app.
+- **Emails were written to the logs.** The route still logs nothing about a caller. Since #62 a malformed body within the size limit gets the same `403` as any other POST, and that body is not logged.
 
 ## Limitations by design (local-first)
 
@@ -99,5 +95,5 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
-- The page does not call `/api/subscribe`. The route on `master` is described in « `/api/subscribe` on `master` » above. It is not the old read-only-filesystem failure.
-- `app/page.js` still imports `SubscribeForm`, and the page does not render it. Restoring the form is a founder decision, together with #12.
+- Since #62, `POST /api/subscribe` refuses new signups. The page still does not call it. The route is described in « Signups closed (#62) » above.
+- `app/page.js` still imports `SubscribeForm` and does not render it. The `#beta` card shows only the notice. The form files stay in the repo until a founder decision reopens signups together with #12.

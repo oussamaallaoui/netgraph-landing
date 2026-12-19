@@ -43,15 +43,15 @@ Rules 2–4 below (ownership, second-degree consent, server-side deletion) apply
 
 ## Beta signups
 
-The landing page shows the #47 notice (« Nous ne collectons aucune donnée pour l'instant. ») and has no signup field. It does not promise « Données 100% privées ». A privacy notice for a future signup form is #12.
+The landing page shows the #47 notice (« Nous ne collectons aucune donnée pour l'instant. ») and has no signup field. Since #62, `POST /api/subscribe` refuses new signups and stores nothing. It does not promise « Données 100% privées ». A privacy notice for a future signup form is #12.
 
-**What the route on `master` is written to store (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).** One record per address in Upstash Redis (a third-party processor, connected to the Vercel project): `{ v: 1, email, name, company, role, date, source: 'landing' }`. The key is `signup:<email>` in production (`preview:signup:<email>` for tests on previews). The landing page does not call this route. No production POST was observed at the Sprint 5 close, so this page does not say whether any signup is already stored. No expiry yet: the retention period is a founder decision (#12).
+**What #11 was written to store, and what the route does now ([ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)).** The #11 record is one key per address in Upstash Redis (a third-party processor, connected to the Vercel project): `{ v: 1, email, name, company, role, date, source: 'landing' }`. The key is `signup:<email>` in production (`preview:signup:<email>` for tests on previews). Since #62 the route does not write that record. Existing keys, if any, are left in place; deleting them is a founder action, not part of #62. The landing page does not call this route. No production POST was observed at the Sprint 5 close, so this page does not say whether any signup is already stored. No expiry yet: the retention period is a founder decision (#12).
 
 - *To confirm by the founder and give to the legal reviewer:* the database **region** and whether **encryption at rest** is on (question on #11). If the region is wrong, recreate the database **before** the first real signup.
 
-**No enumeration.** An address already signed up gets exactly the same response as a new one (`200 {"success":true}`, same headers), nothing is written and the original signup stays unchanged. The API never returns the list or a count (`GET` answers `405`).
+**No enumeration.** Every POST within the size limit gets the same `403` and the same body, whether or not an address was ever stored. The API never returns the list or a count (`GET` answers `405`).
 
-**No logs.** Nothing about a subscriber is logged. A storage failure logs one fixed line, `subscribe: save failed <config|upstash|network|unknown>`, never the error (its message can quote the email).
+**No logs.** The closed route logs nothing about the caller.
 
 **Reading and deleting signups (founder only).** In Vercel → Storage → the database → open in Upstash:
 
