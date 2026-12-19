@@ -20,7 +20,7 @@ Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). On the publ
 - **Deletion:** « Effacer mes données de cet appareil » deletes everything NetGraph stored in this browser (IndexedDB database `netgraph` and `localStorage` keys `netgraph:*`). Clearing the browser's site data does the same.
 - **Encryption at rest** (rule 5) is not applied in the browser: the key would sit next to the data. The device's own protection (OS account, disk encryption) applies. Rule 5 remains mandatory for anything stored on our servers.
 - **Hand-offs:** `mailto:` and `wa.me` links put the draft and the recipient's address or number in a link the user clicks to open their own app. The "no personal data in URLs" rule (rule 6) targets our own URLs, query strings and analytics, not these user-triggered hand-offs. A `wa.me` link goes through WhatsApp's servers, as any WhatsApp message would.
-- The UI states it plainly: « Vos contacts restent sur cet appareil : ils ne sont jamais envoyés à NetGraph » and « NetGraph n'envoie rien à votre place ».
+- The UI states it plainly: « Vos contacts restent sur cet appareil : ils ne sont jamais envoyés à NetGraph. » and « NetGraph n'envoie rien à votre place. C'est vous qui envoyez le message. »
 - **QA checks on every story** that no network request carries a contact, a request or a draft.
 - *Assumption, not legal advice:* processing only on the user's device may keep NetGraph out of most obligations for these contacts. The founder has a lawyer review this reading (and the privacy text) **before any broad promotion** of the product.
 

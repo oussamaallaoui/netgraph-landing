@@ -11,7 +11,7 @@ Browser ──> Vercel (Next.js 14, App Router)
               ├─ app/essayer/         import → request → results → draft (client-side only)
               └─ app/api/subscribe    POST: beta signup (GET removed, #10)
                     └─ lib/signups.js addSignup ──> lib/redis.js getRedis ──HTTPS (REST)──> Upstash Redis (#11, ADR 0003)
-                         one key per address, SET NX:  signup:<email>  (preview:signup:…, local:signup:… elsewhere)
+                         one key per address, SET NX:  signup:<email>  (preview:signup:…, development:signup:…, local:signup:… elsewhere)
                          locally with SIGNUP_STORE=memory: lib/memoryRedis.js (in-process, lost on restart)
 
 Inside the browser, on /essayer (phone contacts since #9):
