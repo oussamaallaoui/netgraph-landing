@@ -5,7 +5,7 @@ UI terms are in French, as they appear in the product.
 | Term | Meaning |
 | --- | --- |
 | **Contact** | A person the user imported from one of their sources. Belongs to that user only. |
-| **Source** | Where contacts come from: Téléphone, LinkedIn, Instagram, Excel/CSV. |
+| **Source** | Where contacts come from. `/essayer` imports phone contacts and LinkedIn. The homepage chips are « Téléphone », « LinkedIn », « Instagram (bientôt) » and « Excel (bientôt) ». Instagram and Excel/CSV are not shipped. |
 | **Demande** (request) | What the user is looking for, written as an infinitive phrase: "Trouver ma prochaine mission de conseil en finance". |
 | **1er degré** (first degree) | A direct contact of the user. |
 | **2e degré** (second degree) | A contact of one of the user's contacts. Not shipped on `/essayer`. The later product would show that person only when the connecting contact is a NetGraph user who opted in. |
