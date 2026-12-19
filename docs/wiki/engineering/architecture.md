@@ -108,9 +108,9 @@ Dev dependencies include `vitest` (test runner) and `fake-indexeddb` (tests for 
 
 ## Where it's going
 
-Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). The later shape, not shipped yet:
+Decisions are recorded as ADRs in [`docs/adr/`](../../adr/). Upstash Redis for beta signups is already on `master` (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). The later shape, not shipped yet:
 
-- **Storage:** Upstash Redis for beta signups (#11, [ADR 0003](../../adr/0003-beta-signups-upstash-redis.md)). A relational database (Postgres) once there are users and server-side data.
+- **Storage:** a relational database (Postgres) once there are users and server-side data.
 - **Auth:** user accounts (#13) before anything about contacts is stored server-side (sync across devices, second-degree paths). This supersedes the earlier "accounts before any contact import" line: local-first import ships first (ADR 0001).
 - **Contacts on the server (later):** owned by the user who imported them, minimal fields, encrypted at rest, deletable. A new ADR will supersede 0001. See [Data and privacy](../compliance/data-privacy.md).
 - **Matching:** pure, testable functions today; link strength and path-finding when interaction data and opted-in second-degree contacts exist.
