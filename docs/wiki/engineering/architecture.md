@@ -19,7 +19,7 @@ Inside the browser, on /essayer (phone contacts since #9):
   contacts .vcf ────> lib/vcard.js (+ lib/phone.js) ─┴─> lib/merge.js withImport ──> lib/store.js (IndexedDB, this device only:
                                                         one list per source, ADR 0002)
   lib/store.js loadContacts ──> lib/merge.js combineSources ──> Contact[] (one entry per merged person)
-  demande ──> lib/match.js + lib/introducers.js ──> results + « pourquoi » ──> lib/drafts.js ──> copy / WhatsApp (wa.me) / LinkedIn profile / mailto
+  demande ──> lib/match.js + lib/introducers.js ──> results + « Pourquoi cette personne » ──> lib/drafts.js ──> copy / WhatsApp (wa.me) / LinkedIn profile / mailto
   Nothing about contacts or requests is sent to any server.
 ```
 
@@ -39,7 +39,7 @@ Decision record: [ADR 0001](../../adr/0001-local-first-contacts.md). In short:
 
 ## The `/essayer` route
 
-- **URL:** `/essayer` (« Essayer NetGraph »), public, linked from the landing page as « Essayer maintenant ». The `#beta` section shows the closed-signup notice, not a form. French slug, consistent with the UI language. Not an ADR: a route can be renamed with a redirect.
+- **URL:** `/essayer` (« Essayer NetGraph »), public. The landing page links to it as « Essayer maintenant » on the hero, the `#beta` notice and the nav from the `sm` breakpoint, and as « Essayer » in the nav below `sm`. The `#beta` section shows the closed-signup notice, not a form. French slug, consistent with the UI language. Not an ADR: a route can be renamed with a redirect.
 - `app/essayer/page.js` is a **server component** that only exports `metadata` and renders one client component, `components/essayer/TryApp.js` (`'use client'`). That keeps the page's HTML static and all contact handling in the client.
 - One page with steps (import → request → results/introducers → draft), no sub-routes, so no contact state is ever put in a URL.
 
@@ -72,7 +72,7 @@ lib/                         pure functions, no React, no DOM (except store.js)
                              match for legal forms next to a short name since #56, and by introducers)
   introducers.js             introducers → found | found_many (short name shared by several companies, #35:
                              groups ≤ MAX_GROUPS, groupsTotal) | not_found | no_company
-  explain.js                 « pourquoi » sentences from structured reasons
+  explain.js                 « Pourquoi cette personne » sentences from structured reasons
   drafts.js                  draftMessage, requestClause, linkedInProfileUrl, mailtoUrl, DRAFT_COPY, MAX_MAILTO_LENGTH,
                              whatsappUrl, MAX_WHATSAPP_URL_LENGTH (#9)
   store.js                   IndexedDB wrapper: loadContacts (v1 → v2 migration), saveContacts(record), clearAllData

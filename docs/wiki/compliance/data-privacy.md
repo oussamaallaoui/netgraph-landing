@@ -2,7 +2,7 @@
 
 > This page records the team's rules. It isn't legal advice; have a lawyer check it before launch.
 
-NetGraph handles personal data of two kinds of people: **users** (who signed up and consented) and **their contacts** (who never signed up). The second group needs the most care.
+NetGraph handles personal data of two kinds of people: **users** and **their contacts** (who never signed up). Signups are not open. The landing page shows the #47 notice and has no signup field. Contacts need the most care.
 
 ## Laws that apply
 

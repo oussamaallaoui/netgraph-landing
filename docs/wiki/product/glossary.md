@@ -10,7 +10,7 @@ UI terms are in French, as they appear in the product.
 | **1er degré** (first degree) | A direct contact of the user. |
 | **2e degré** (second degree) | A contact of one of the user's contacts. Not shipped on `/essayer`. The later product would show that person only when the connecting contact is a NetGraph user who opted in. |
 | **Chemin** (path) | The chain from the user to the person who can help. A two-step path is not shipped on `/essayer`. |
-| **Introducteur** (introducer) | A contact who works at a company named in the request, and who can make the introduction. `/essayer` shows this as « Qui peut vous présenter chez … ». |
+| **Introducteur** (introducer) | A contact who works at a company named in the request, and who can make the introduction. `/essayer` shows this as a heading such as « Qui peut vous présenter chez Atlas Conseil ». |
 | **Force du lien** (link strength) | Not shipped on `/essayer`. The later product describes a relationship score. The try-it page never displays a score (`lib/types.js`). |
 | **Score d'une piste** | An internal match score. `/essayer` never displays it. The homepage example on `master` still shows scores such as `86/100`. |
 | **Agent** | The part of the product that drafts a message. On `/essayer`, the visitor asks for the draft and sends it themselves. Choosing who to contact from exchange frequency, and choosing when, are not shipped. |
