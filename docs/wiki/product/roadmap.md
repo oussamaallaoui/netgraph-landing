@@ -14,7 +14,7 @@ As of 2026-12-19. The Product Owner keeps this page in sync with the backlog (Gi
 
 ## Now
 
-Sprint 6 was proposed in [sprint-6.md](../../sprints/sprint-6.md). On `master`, that file is still the proposal. The signups are not open.
+Sprint 6 was approved on 2026-12-19 in [sprint-6.md](../../sprints/sprint-6.md). The signups are not open.
 
 On `master` today, `POST /api/subscribe` is still the #11 route: it is written to store a signup in Upstash Redis. The landing page does not call it. No production POST was observed at the Sprint 5 close, so this page does not say whether a signup sent by hand is already stored.
 

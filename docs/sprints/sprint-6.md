@@ -197,7 +197,7 @@ En tant que visiteur de l’essai, je veux que le lien de l’en-tête dise la m
 **Notes**
 
 - Le rattrapage déjà vrai aujourd’hui peut commencer avant les merges : roadmap, « 100% privées », contradiction #11, glossaire, architecture. Les phrases qui dépendent de la story 1, 2 ou 3 attendent ce merge.
-- `docs/wiki/README.md` continue de dire qu’aucun Sprint 6 n’est planifié tant que ce périmètre n’est pas approuvé.
+- `docs/wiki/README.md` nomme le Sprint 6 comme sprint en cours, approuvé le 2026-12-19.
 
 ## Hors objectif — en attente du fondateur
 
@@ -255,7 +255,7 @@ Le « go » retient le défaut des questions 1, 3 et 4. Les questions 2 et 5 à 
 9. **Milestone Sprint 5 :** le fermer ? Il était encore ouvert au close du Sprint 5, avec #12 et #36.
 10. **Dates du Sprint 6 :** une semaine à partir de votre approbation ?
 
-Les questions 5 à 10 ne bloquent pas le défaut des rangs 1 à 4. Les questions 1, 3 et 4 le bloquent.
+Le « go » du 2026-12-19 a répondu aux questions 1, 3 et 4. Les questions 2 et 5 à 10 restent ouvertes et ne bloquent pas les rangs 1 à 4.
 
 ## Risques
 
