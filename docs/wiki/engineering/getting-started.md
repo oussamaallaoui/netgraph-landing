@@ -28,7 +28,7 @@ npm run dev
 
 The site runs on http://localhost:3000.
 
-**Signup route locally.** The landing page shows the #47 notice and has no signup form. The route on `master` is still the #11 POST route. Production and previews store signups in Upstash Redis with credentials only Vercel has. You don't need them to call the route locally: start the server with an in-memory store instead.
+**Signup route locally.** The landing page shows the #47 notice and has no signup form. The route on `master` is still the #11 POST route. On production and previews, the route is written to store signups in Upstash Redis. Those credentials are only on Vercel. No production POST was observed at the Sprint 5 close. You don't need them to call the route locally: start the server with an in-memory store instead.
 
 ```bash
 SIGNUP_STORE=memory npm run dev                       # or: npm run build && SIGNUP_STORE=memory npm start
