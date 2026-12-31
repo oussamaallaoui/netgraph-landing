@@ -30,7 +30,7 @@ Everything the team needs to know about NetGraph, kept next to the code. Pages a
 ## Team
 
 - [Team and sprint workflow](../TEAM.md): roles, sprint loop, definition of done
-- Sprint notes: [`docs/sprints/`](../sprints/), last closed: [Sprint 5](../sprints/sprint-5.md) (2026-12-18). Current: [Sprint 6](../sprints/sprint-6.md) (approved 2026-12-19).
+- Sprint notes: [`docs/sprints/`](../sprints/), last closed: [Sprint 6](../sprints/sprint-6.md) (2026-12-31). These notes close the sprint. The GitHub milestone stays open until the founder closes it after the merge. No later sprint is approved in these notes.
 
 ## Editing the wiki
 

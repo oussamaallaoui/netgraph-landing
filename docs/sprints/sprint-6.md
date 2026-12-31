@@ -1,6 +1,6 @@
 # Sprint 6
 
-> **Approuvé le 2026-12-19.** Le fondateur a répondu « go » après la fusion de la proposition ([PR #61](https://github.com/oussamaallaoui/netgraph-landing/pull/61)). Ce « go » retient le défaut recommandé : garder l’avis #47, refuser les nouvelles inscriptions, aligner la page d’accueil et le libellé de `/essayer` sur les phrases écrites ci-dessous, et mettre le wiki à jour. L’exemple fictif illustre `/essayer` aujourd’hui. La boîte `contact@netgraph.app` n’a pas été confirmée, donc l’adresse sort du pied de page. #11 reste fermée ; le refus de l’API est la nouvelle issue #62. Milestone : [Sprint 6](https://github.com/oussamaallaoui/netgraph-landing/milestone/6).
+> **Closed on 2026-12-31.** Approuvé le 2026-12-19. Le fondateur a répondu « go » après la fusion de la proposition ([PR #61](https://github.com/oussamaallaoui/netgraph-landing/pull/61)). Ce « go » retient le défaut recommandé : garder l’avis #47, refuser les nouvelles inscriptions, aligner la page d’accueil et le libellé de `/essayer` sur les phrases écrites ci-dessous, et mettre le wiki à jour. L’exemple fictif illustre `/essayer` aujourd’hui. La boîte `contact@netgraph.app` n’a pas été confirmée, donc l’adresse sort du pied de page. #11 reste fermée ; le refus de l’API est la nouvelle issue #62. Milestone : [Sprint 6](https://github.com/oussamaallaoui/netgraph-landing/milestone/6). The plan says 2026-12-19 → 2026-12-26. GitHub records `due_on` 2026-12-25T00:00:00Z. The milestone was still open on GitHub when these notes were written.
 
 - **Dates :** 2026-12-19 → 2026-12-26
 - **Team:** dev-frontend, dev-backend, qa-engineer (+ tech lead review, PO)
@@ -267,3 +267,146 @@ Le « go » du 2026-12-19 a répondu aux questions 1, 3 et 4. Les questions 2 et
 - **#9 est toujours en production sans les contrôles sur de vrais appareils** (B6, Q7), depuis le 2026-11-08.
 - **PR #43 en conflit avec `master`.** Ce risque ne touche que le chemin du formulaire.
 - **Le close du Sprint 5 a attendu le 2026-12-18.** Sans la règle 4, le wiki et les notes du Sprint 6 glisseront de la même façon.
+
+## Bilan
+
+Closed on 2026-12-31. The plan dates the sprint 2026-12-19 → 2026-12-26. GitHub milestone 6 records `due_on` 2026-12-25T00:00:00Z (2026-12-25 01:00 Europe/Paris) and was still open, with 0 open issues and 4 closed issues. All times below are Europe/Paris. `master` at this close is `1ddbd36` (merge of #71, 2026-12-31 16:55). No founder comment was added on #62, #63, #64, #65, #36, or the Sprint 6 pull requests after the merges.
+
+| Story | Size | PR | Status | Review and QA |
+| --- | --- | --- | --- | --- |
+| [#62 Refuser une inscription tant que les inscriptions ne sont pas ouvertes](https://github.com/oussamaallaoui/netgraph-landing/issues/62) | S | [#67](https://github.com/oussamaallaoui/netgraph-landing/pull/67) | **Mergée** le 2026-12-19 11:35. Merge commit `87e1e42356149561e3dc953fbfcc92c14f886863`. Head `e8cfb7777caa2f902b0cb015d974a9d20d7e815d`. Issue closed at 11:35. | **No tech lead approve and no QA OK are on the PR.** The only conversation comment is the Vercel bot. Reviews and inline comments: none. Issue #62 has 0 comments. The founder check that `preview:signup:test+qa1@netgraph.test` is absent is written on the issue body only. **That check is not recorded as done** on the issue or on the PR. The Vercel status on the head commit is success. The PR description says `npm test` and the build passed on `e8cfb77`. That sentence is not a QA verdict. |
+| [#63 Lire sur la page d’accueil ce que NetGraph fait aujourd’hui](https://github.com/oussamaallaoui/netgraph-landing/issues/63) | M | [#68](https://github.com/oussamaallaoui/netgraph-landing/pull/68) | **Mergée** le 2026-12-20 11:48. Merge commit `13db5b810075227662d4d95fbc0a3fb6572e754d`. Head `0895606ffa83cd3ff72ba186db25ea202162ead9`. Issue closed at 11:48. | **No tech lead approve and no QA OK are on the PR.** The only conversation comment is the Vercel bot. Reviews and inline comments: none. Issue #63 has 0 comments. The Vercel status on the head commit is success. |
+| [#64 Voir depuis /essayer que les inscriptions ne sont pas encore ouvertes](https://github.com/oussamaallaoui/netgraph-landing/issues/64) | XS | [#69](https://github.com/oussamaallaoui/netgraph-landing/pull/69) | **Mergée** le 2026-12-19 12:31. Merge commit `4fb70593b84556e1673cb035a5a384debdab01ef`. Head `c2fa6ad7cc531254b3801087b688a6a0b24d3130`. Issue closed at 12:31. | Tech lead [approve with notes](https://github.com/oussamaallaoui/netgraph-landing/pull/69#issuecomment-7864678692) at `c2fa6ad7cc531254b3801087b688a6a0b24d3130`, posted 2026-12-19 10:31. That commit is the head that was merged. **No QA OK comment is on the PR.** The tech lead comment says QA checked the rendered label on a local production build, and records `npm test` 39 files, 1026 tests, and a successful build. Those counts are from that comment, not from a QA verdict. Reviews and inline comments: none. The Vercel status on the head commit is success. |
+| [#65 Mettre le wiki à jour avec l’état réel de production](https://github.com/oussamaallaoui/netgraph-landing/issues/65) *(tâche)* | S | [#70](https://github.com/oussamaallaoui/netgraph-landing/pull/70) | **Mergée** le 2026-12-19 10:44, before #67, #68 and #69. Merge commit `a538ff8aa5dea038f0ddee68388dc3adc967e372`. Head `170505b40598d22870ddf0df52ccd5017ce9dbc6`. Issue closed at 10:44. | Tech lead [approve with notes](https://github.com/oussamaallaoui/netgraph-landing/pull/70#issuecomment-7864829018) at `170505b`, and [QA OK](https://github.com/oussamaallaoui/netgraph-landing/pull/70#issuecomment-7864829389) at `170505b`, both posted 2026-12-19 10:43, before the merge. Both name the merged head. The tech lead recorded `npm test` 1024 passed and 1 failed (`lib/match.perf.test.js`, 208.02 ms). QA recorded 1025 passed. QA tested wiki files only, and did not test the Vercel preview, a production POST, or the product UI at 375 px. #70 described production before #67, #68 and #69, and said the wiki would need another update after those merges. |
+| Wiki catch-up after #68 and #69 | — | [#71](https://github.com/oussamaallaoui/netgraph-landing/pull/71) | **Mergée** le 2026-12-31 16:55. Outside the four milestone issues. Head `42305b7351b698373f713ec4b40f3eaf566bbee5`. Merge commit `1ddbd3653bd21e8df8526be5c9a3f98dbb4c0cbb`. | **No review comments.** The only conversation comment is the Vercel bot. Reviews and inline comments: none. The Vercel status on the head commit is success. The PR description said Sprint 6 was still current and did not close the milestone. |
+| [#12 Notice de confidentialité](https://github.com/oussamaallaoui/netgraph-landing/issues/12) | S | [#43](https://github.com/oussamaallaoui/netgraph-landing/pull/43) (draft) | **Pas mergée.** Issue still open, milestone Sprint 5. | Head still `05a82c6c38159e4dc67a12b3924e2e55fab08a0d`. On 2026-12-31 GitHub reports `mergeable_state: dirty`. `git merge-tree` against `master` `1ddbd36` changes these files on both sides: `app/page.js`, `docs/wiki/compliance/data-privacy.md`, `docs/wiki/engineering/architecture.md`. `/confidentialite` answers 404 in production. The merge checklist is still open: `[RESPONSABLE]`, the mailbox, the EU database, the legal review. |
+| [#36 Vérifications du fondateur](https://github.com/oussamaallaoui/netgraph-landing/issues/36) | task | — | **Open**, 1 of the listed checks ticked | The PO question of 2026-11-22 ([comment](https://github.com/oussamaallaoui/netgraph-landing/issues/36#issuecomment-7077849872)) still has no reply. Last issue update: 2026-11-22. |
+
+The approval notes ([PR #66](https://github.com/oussamaallaoui/netgraph-landing/pull/66)) were merged on 2026-12-19 10:53, after #70 and before #67. Rank 3 (#69) merged on 2026-12-19 12:31. Rank 2 (#68) merged the next day, 2026-12-20 11:48.
+
+**Result: the approved goal is met on the live page, and on a local production build of `master`.** A visitor reads what `/essayer` does today. The homepage and `/essayer` say the inscriptions are not open, and there is no signup field. On a local production build of `1ddbd36`, `POST /api/subscribe` with `{"email":"test+qa1@netgraph.test"}` answers `403` and `{"error":"Les inscriptions ne sont pas encore ouvertes."}`. The form was not restored. #12, #36 and #13 stayed outside the goal.
+
+What these notes do not close:
+
+- The founder store check for #62 is not recorded.
+- #67 and #68 have no tech lead or QA verdict on the PR. #69 has a tech lead approve on the merged head, and no QA OK.
+- A production POST was not sent. These notes do not say what the production API answers to a POST.
+- The close was written on 2026-12-31. The planned week ended 2026-12-26.
+
+**Production today (read on 2026-12-31, nothing submitted):** https://netgraph-landing.vercel.app answers HTTP 200. The badge reads « Inscriptions à la beta bientôt ouvertes ». The hero reads « Votre réseau a plus de valeur que vous ne le pensez. » and « Dites à NetGraph ce que vous cherchez. Il trouve, parmi les contacts que vous avez importés, les personnes qui peuvent vous aider — et qui peut vous présenter dans une entreprise. » The buttons read « Les inscriptions ouvrent bientôt » and « Essayer maintenant ». The line under the buttons reads « Aucune carte requise · Essai sans inscription ». The navigation link to `#beta` reads « Beta ». The chips read Téléphone, LinkedIn, Instagram (bientôt), Excel (bientôt). The example request is « Trouver ma prochaine mission de conseil en finance ». The graph shows Vous, Sara (Quartzia), Amine (Zélia) and Nadia (Audivia), with the legend « Vos contacts ». The result and the ranked line show « Sara B. » · « Associée, Quartzia Conseil » and the why « Associée chez Quartzia Conseil : son entreprise relève de « conseil », comme dans votre demande. » Each example block shows « Exemple fictif — noms et entreprises inventés ». The problem title is « Savoir qui, dans vos contacts, peut vous aider. » The ranked introduction is « « Trouver ma prochaine mission de conseil en finance » — chaque piste dit pourquoi cette personne peut vous aider. » The draft card shows « Exemple de brouillon », « Brouillon », and the draft to Sara, including « Mon objectif en ce moment : » and « en parler ? ». The `#beta` card reads « Beta en préparation », « Les inscriptions ouvrent bientôt », « Les inscriptions ne sont pas encore ouvertes. », « Nous ne collectons aucune donnée pour l'instant. », and « Il n'y a rien à remplir : les inscriptions ne sont pas encore ouvertes. » The footer reads « NetGraph © 2026 » and « Casablanca, Maroc ».
+
+Absent from the production homepage HTML, after decoding: `contact@netgraph.app`, « Rejoindre la beta », « Découvrir la beta », a score of the form `nombre/100`, « contacts de vos contacts », « 2e degré », « 1er degré », Phosfora, Nordacap, and « Nadia T. ». The homepage HTML has no `input`, `textarea`, `button` or `form`. The meta description is « Dites ce que vous cherchez : NetGraph trouve, parmi les contacts que vous avez importés, qui peut vous aider — et qui peut vous le présenter. » The Open Graph description is « Trouvez qui peut vous aider parmi vos contacts, et envoyez vous-même le message. »
+
+`/essayer` answers HTTP 200. The first HTML shows « Chargement… » and the header « Les inscriptions ouvrent bientôt », with `href="/#beta"`. After JavaScript, the import step shows « Essayer avec des contacts d'exemple » and « 30 personnes et entreprises fictives. » « Rejoindre la beta » is absent. The Atlas search walk from story 3 was not re-run at this close. The page was not re-checked at 375 px at this close.
+
+`GET /api/subscribe` in production answers `405`. A production POST was not sent.
+
+On `master` (`1ddbd36`), `app/api/subscribe/route.js` answers a POST within the size limit with `403` and does not read Redis. `components/SubscribeForm.js` is still in the repo. The production homepage does not render it. `npm test` on `master` at this close: 39 files, 1018 tests, all passing (Node 20.20.2). `npm run build` succeeded. The local production POST above was sent to that build only.
+
+`docs/wiki/engineering/known-issues.md` and `docs/wiki/compliance/data-privacy.md`, as of 2026-12-31 after #71, say the page shows the #47 notice and that `POST /api/subscribe` refuses new signups. `docs/wiki/product/roadmap.md` was dated 2026-12-31 and still named Sprint 6 as the sprint in progress. These close notes update that sentence, and the sprint line in `docs/wiki/README.md`.
+
+### #62 — the API refuses a signup
+
+- On the local production build of `master`, the fictional POST answers `403` and exactly `{"error":"Les inscriptions ne sont pas encore ouvertes."}`. The route file returns that body for every POST within 10 KB, and does not read or write Redis.
+- The live homepage still shows the #47 notice and has no field.
+- The acceptance criteria also ask for `pas-un-email`, a body over 10 KB, `GET`/`HEAD`, a preview POST, and a test that no signup is written. Those checks are not recorded as QA comments on #67. This close re-ran only the fictional local POST, `npm test`, and the production GET.
+- The founder store check is not recorded on #62 or on #67.
+
+### #63 — the homepage describes `/essayer` today
+
+- The replacement sentences listed in the plan are on the production page, including the hero, the problem title, steps 01 to 03, the agent title and paragraph, the graph, the ranked line, and the draft card.
+- The forbidden strings from the story 2 acceptance list were not found in the decoded production HTML. No `nombre/100` string was found.
+- The why and the draft use the non-breaking spaces named in the story: inside the quotes of « conseil », before the colon of « en ce moment », and before the question mark of « en parler ».
+- Contrast, 375 px and 1280 px, and the 20-second animation check were not re-run at this close. No QA comment on #68 records them.
+
+### #64 — `/essayer` says the inscriptions are not open
+
+- The production `/essayer` header link to `/#beta` reads « Les inscriptions ouvrent bientôt ». Following that link was not re-clicked at this close. The homepage `#beta` card still shows the #47 notice and no field.
+- The tech lead comment names the merged head. No QA OK is on the PR.
+
+### #65 and #71 — the wiki
+
+- #70 updated the wiki to the state before #67, #68 and #69. Both verdicts name `170505b`.
+- #71, merged 2026-12-31, aligns the wiki with the homepage and `/essayer` after those merges. It has no review comments.
+- These close notes are the first sprint notes that mark Sprint 6 closed. Until they merge, `docs/wiki/README.md` on `master` still names Sprint 6 as current.
+
+### #12, the form, #36 and #13
+
+- The form was not restored. #12 is still open. PR #43 is still a draft and conflicts with `master`.
+- #36 is still open. Milestone 5 is still open, with #12 and #36.
+- #13 is still open, with no milestone and no comments.
+
+## Démo
+
+On https://netgraph-landing.vercel.app, with the repo's fictional data only. **Do not submit a signup, and do not POST to production `/api/subscribe`.** A POST that shows the refusal belongs on a local production build.
+
+1. **Closed signup.** On `/`, show the badge « Inscriptions à la beta bientôt ouvertes », the button « Les inscriptions ouvrent bientôt », and the `#beta` card: « Les inscriptions ne sont pas encore ouvertes. », « Nous ne collectons aucune donnée pour l'instant. », « Il n'y a rien à remplir : les inscriptions ne sont pas encore ouvertes. » There is no field. « Essayer maintenant » opens `/essayer`.
+2. **What the page says today.** On the same page, the hero says NetGraph searches the contacts the visitor imported. The example request stays « Trouver ma prochaine mission de conseil en finance ». The graph shows Vous, Sara, Amine and Nadia. The result and the ranked line show only « Sara B. », with the why and no score. The draft card shows the message to Sara. Each example has « Exemple fictif — noms et entreprises inventés ». « contacts de vos contacts », « 2e degré », Phosfora and `contact@netgraph.app` are absent. The footer says « Casablanca, Maroc ».
+3. **`/essayer` header.** Open `/essayer`. The header link reads « Les inscriptions ouvrent bientôt » and points to `/#beta`. The import step offers « Essayer avec des contacts d'exemple ».
+4. **API, local only.** On a local production build of `master`, send `POST /api/subscribe` with `{"email":"test+qa1@netgraph.test"}`. The answer is `403` and `{"error":"Les inscriptions ne sont pas encore ouvertes."}`. A `500` is not that refusal.
+5. **Not on the live page:** the signup form and `/confidentialite`. `/confidentialite` answers 404.
+
+## Rétro
+
+### Facts
+
+- 3 committed stories (#62, #63, #64) and 1 wiki task (#65). All 4 issues are closed. #71 later updated the wiki after #68 and #69. #12, #36 and #13 are still open. The form was not restored.
+- **Dates:** approved on 2026-12-19. #70 merged that day at 10:44, #66 at 10:53, #67 at 11:35, #69 at 12:31. #68 merged on 2026-12-20 at 11:48. #71 merged on 2026-12-31 at 16:55. These notes close the sprint on 2026-12-31.
+- **Tests:** Sprint 5 close recorded 38 files, 1025 tests on `master`. The tech lead comment on #69 recorded 39 files, 1026 tests on `c2fa6ad`. At this close, `npm test` on `1ddbd36` is 39 files, 1018 tests, all passing.
+- **Founder decisions during the sprint:** the « go » of 2026-12-19. No later founder comment was written on #36 or on the Sprint 6 PRs.
+
+### What went well
+
+- **The four committed items merged, and the live page matches the approved goal.** The homepage describes `/essayer` today. `/essayer` and the homepage say the inscriptions are not open. A local production POST is refused with the planned body.
+- **The form stayed out.** #12 and the restore path stayed waiting on the founder, as the goal required.
+- **#70 recorded both verdicts on the commit that was merged**, and it did not describe the later story merges as already live.
+- **The production read at this close matches the approved sentences**, including the fictional example and the closed-signup notice.
+
+### What didn't go well
+
+- **Three story pull requests were merged without the verdict the rule asks for.** #67 and #68 have no tech lead approve and no QA OK. #69 has a tech lead approve on the merged head, and no QA OK.
+- **The founder store check for #62 was not written down** after the merge.
+- **The close was not written in the planned week.** The week ended 2026-12-26. These notes are dated 2026-12-31. The homepage wiki catch-up landed the same day, in #71.
+- **The founder's checks stayed open.** #36 still has one ticked line. The PO question of 2026-11-22 is unanswered. Milestone 5 is still open.
+
+### Did the 3 Sprint 5 improvements hold?
+
+1. **The page and the API say the same thing about signups: yes on the page, and on a local production POST.** The live page shows the closed notice and no field. The route on `master` is the closed route. A local production POST of the fictional address answers `403` and the planned body. A production POST was not sent, so the production API answer to a POST was not observed at this close.
+2. **The verdict on the PR names the commit that is merged: no for the three stories.** #67 and #68 have no verdict. #69's tech lead approve names `c2fa6ad`, the merged head, and the PR has no QA OK. #70 held: both verdicts name `170505b`. #71 has no review comments. No waiver is written on #67, #68, #69 or #71.
+3. **The close is written in the planned week, and the wiki is updated with it: no.** The planned week ended 2026-12-26. These notes are written on 2026-12-31. #71 updated the wiki for the homepage on 2026-12-31, after the planned week. #36 still has no new date and no waiver.
+
+### 3 improvements for the next sprint
+
+1. **A story pull request is not merged until the tech lead approve and the QA OK name the commit that will be merged.** If that comment is missing, the waiver is written on the pull request before the merge.
+2. **The founder check that only the founder can do is written on the issue or the pull request.** For a closed signup route, that includes whether the preview key is absent after the QA preview POST.
+3. **The close is written in the planned week, and the wiki sprint line is updated with it.** A check on #36 that has passed its date gets a new date or a waiver on the issue.
+
+## Vérifications du fondateur : état à la clôture
+
+Taken from [#36](https://github.com/oussamaallaoui/netgraph-landing/issues/36), the checklist on [#12](https://github.com/oussamaallaoui/netgraph-landing/issues/12), and the founder check on [#62](https://github.com/oussamaallaoui/netgraph-landing/issues/62). No new result was posted on #36 after 2026-11-22.
+
+| Check | Due | Status at the close |
+| --- | --- | --- |
+| Upstash connected (preview + production) | 2026-11-15 | **Done**, as recorded on #36. These notes do not re-check the Upstash console. |
+| Vercel logs: a test signup does not appear (#10, AC 4) | 2026-11-18 | Not done. No new comment on #36. |
+| Real Android and iPhone `.vcf` exports (B6) | 2026-11-20 | Not done. |
+| WhatsApp on Android, iPhone, desktop (Q7) | 2026-11-20 | Not done. |
+| Review decision 7 (shared number) | After B6 | Waiting on B6. |
+| Legal review has started | 2026-11-26 | No confirmation on #36 or on #12. The box on #36 is unticked. |
+| Vercel logs on #11's preview (AC 6) | Before #11's merge | Not written on #36. #11 stayed closed. |
+| Vercel logs in production | Day of #11's deployment | Not written on #36. |
+| #12 merged | With or before a restored form | **Not done.** #12 is still open, PR #43 still a draft. |
+| Preview store: `preview:signup:test+qa1@netgraph.test` absent after the QA preview POST | After the #62 preview POST | **Not recorded** on #62 or on #67. These notes do not look up the preview store. |
+
+## Décisions et actions en attente du fondateur
+
+1. **Close the GitHub milestone** when these notes are merged. It was still open on 2026-12-31, with 0 open issues.
+2. **#62 founder check:** record whether `preview:signup:test+qa1@netgraph.test` was absent after the QA preview POST, or write that the check was not done. Nothing on #62 or #67 records the result.
+3. **#12:** PR #43 conflicts with `master` on `app/page.js`, `docs/wiki/compliance/data-privacy.md` and `docs/wiki/engineering/architecture.md`. `[RESPONSABLE]`, the mailbox, the EU database and the legal review are still open on that PR.
+4. **Restore the signup form:** still waiting on a written founder decision, and on #12. The form is not the current state.
+5. **#36:** a new date or a waiver for each open check. The dates on the issue have passed.
+6. **Boîte `contact@netgraph.app`:** still unanswered. The address stays out of the footer until the founder confirms the mailbox exists and is read.
+7. **Is the beta free?** Still unanswered. « gratuit » stays off the visible page.
+8. **#11:** the « go » created #62 for the API refusal. #11 stayed closed. Reopening #11 was left open in the plan and was not decided in a later comment.
+9. **Milestone Sprint 5:** still open on 2026-12-31, with #12 and #36.
+10. **#13:** still later. No milestone.

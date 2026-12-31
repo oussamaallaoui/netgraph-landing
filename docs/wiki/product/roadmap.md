@@ -13,12 +13,13 @@ As of 2026-12-31. The Product Owner keeps this page in sync with the backlog (Gi
 - Sprint team set up: see [Team and sprint workflow](../../TEAM.md)
 - Project wiki in `docs/wiki/`
 - Sprints 1 to 5 are closed. See [sprint notes](../../sprints/).
+- Sprint 6 is closed by the notes of 2026-12-31 in [sprint-6.md](../../sprints/sprint-6.md). The GitHub milestone is still open, and the founder closes it after those notes merge.
 
 ## Now
 
-Sprint 6 was approved on 2026-12-19 in [sprint-6.md](../../sprints/sprint-6.md). The signups are not open. The homepage now describes what `/essayer` does today.
+The signups are not open. The homepage describes what `/essayer` does today.
 
-Since #62, `POST /api/subscribe` refuses new signups and stores nothing. The landing page does not call it. No production POST was observed at the Sprint 5 close, so this page does not say whether a signup sent by hand is already stored.
+Since #62, `POST /api/subscribe` refuses new signups and stores nothing. The landing page does not call it. No production POST was observed at the Sprint 5 close, and none was sent at the Sprint 6 close, so this page does not say whether a signup sent by hand is already stored.
 
 ## Next
 
