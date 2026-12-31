@@ -1,6 +1,6 @@
 # Known issues
 
-As of 2026-12-19. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
+As of 2026-12-31. Each item should have a GitHub issue; items without one are flagged for the PO to triage.
 
 ## Security and privacy
 
@@ -85,9 +85,9 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 
 ## Minor
 
-- Some text is below 4.5:1 contrast: `gray-400` fine print and captions, including « Nouvelle demande » and the footer line. The beta pill text is `violet`; `signal` is only the dot beside it. See the design system's colour notes. (Backlog item "Corriger les contrastes insuffisants et l'année du pied de page", no issue yet.)
+- ~~Some text is below 4.5:1 contrast: `gray-400` fine print and captions, including « Nouvelle demande » and the footer line.~~ Fixed in #68: « Nouvelle demande » and the footer line use `text-slate`. The homepage no longer uses `gray-400` for readable text. The beta pill text is `violet`; `signal` is only the dot beside it. See the design system's colour notes.
 - ~~The footer still says "© 2025".~~ Fixed in #34 (Sprint 5): the footer says « NetGraph © 2026 ».
-- ~~The landing page demo and testimonials use **real company names** (McKinsey, CIH Bank, Deloitte, BMCE Capital, Attijariwafa, OCP Group) with invented quotes attributed to people at those firms.~~ Fixed in #34 (Sprint 5): the demo, the ranked results and the agent card use only invented companies. The names shown there are Quartzia Conseil, Audivia, Nordacap, Banque Tamsa, Phosfora and Fonds Iléa. The graph label is « Zélia »; the words « Banque Zélia » do not appear on the page. Each of those examples has « Exemple fictif — noms et entreprises inventés » under it, and the testimonials section is removed until real quotes are collected with written consent. The names were not checked against a company register.
+- ~~The landing page demo and testimonials use **real company names** (McKinsey, CIH Bank, Deloitte, BMCE Capital, Attijariwafa, OCP Group) with invented quotes attributed to people at those firms.~~ Fixed in #34 (Sprint 5): the demo, the ranked results and the agent card use only invented companies. Since #68 the names shown there are Quartzia Conseil (graph label « Quartzia »), Audivia, and « Zélia ». Nordacap, Banque Tamsa, Phosfora and Fonds Iléa are no longer on the page. The words « Banque Zélia » do not appear on the page. Each of those examples has « Exemple fictif — noms et entreprises inventés » under it, and the testimonials section is removed until real quotes are collected with written consent. The names were not checked against a company register.
 
 ## Beta signups closed (#47)
 
@@ -96,4 +96,4 @@ Accepted limits of the `.vcf` import and « Ouvrir dans WhatsApp » (`lib/vcard.
 Since #47, the landing page no longer shows the signup form: the `#beta` card shows a notice instead (`components/BetaSignupNotice.js`, « Nous ne collectons aucune donnée pour l'instant. ») with a link to `/essayer`. No page calls `/api/subscribe` any more, so no visitor fills in a form that fails.
 
 - Since #62, `POST /api/subscribe` refuses new signups. The page still does not call it. The route is described in « Signups closed (#62) » above.
-- `app/page.js` still imports `SubscribeForm` and does not render it. The `#beta` card shows only the notice. The form files stay in the repo until a founder decision reopens signups together with #12.
+- Since #68, `app/page.js` no longer imports `SubscribeForm`. The `#beta` card shows only the notice. The form files stay in the repo until a founder decision reopens signups together with #12.

@@ -1,12 +1,14 @@
 # Roadmap
 
-As of 2026-12-19. The Product Owner keeps this page in sync with the backlog (GitHub Issues and sprint milestones). It's a direction, not a commitment.
+As of 2026-12-31. The Product Owner keeps this page in sync with the backlog (GitHub Issues and sprint milestones). It's a direction, not a commitment.
 
 ## Done
 
 - Landing page live on Vercel: https://netgraph-landing.vercel.app
 - Public try-it page `/essayer`: import LinkedIn and phone contacts, write a need, see who among those contacts can help and why, and who can introduce you at a company named in the request. Contacts stay on the device ([ADR 0001](../../adr/0001-local-first-contacts.md)).
 - Since #47, the landing page shows a closed-signup notice. It has no signup field. The notice says « Nous ne collectons aucune donnée pour l'instant. »
+- Since #68, the homepage describes what `/essayer` does today: import phone and LinkedIn contacts, write a need, see who among those imported contacts can help and why, and who can introduce you at a company named in the request. The fictional graph shows Vous, Sara, Amine and Nadia. The ranked result and the draft card show only Sara B., with no score and no second-degree path.
+- Since #69, the `/essayer` header link to `/#beta` says « Les inscriptions ouvrent bientôt ».
 - Design system: https://claude.ai/artifact/45uF2g3EoYxJvm2TaM48VB
 - Sprint team set up: see [Team and sprint workflow](../../TEAM.md)
 - Project wiki in `docs/wiki/`
@@ -14,7 +16,7 @@ As of 2026-12-19. The Product Owner keeps this page in sync with the backlog (Gi
 
 ## Now
 
-Sprint 6 was approved on 2026-12-19 in [sprint-6.md](../../sprints/sprint-6.md). The signups are not open.
+Sprint 6 was approved on 2026-12-19 in [sprint-6.md](../../sprints/sprint-6.md). The signups are not open. The homepage now describes what `/essayer` does today.
 
 Since #62, `POST /api/subscribe` refuses new signups and stores nothing. The landing page does not call it. No production POST was observed at the Sprint 5 close, so this page does not say whether a signup sent by hand is already stored.
 
