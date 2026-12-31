@@ -7,7 +7,7 @@ As of 2026-12-31. The Product Owner keeps this page in sync with the backlog (Gi
 - Landing page live on Vercel: https://netgraph-landing.vercel.app
 - Public try-it page `/essayer`: import LinkedIn and phone contacts, write a need, see who among those contacts can help and why, and who can introduce you at a company named in the request. Contacts stay on the device ([ADR 0001](../../adr/0001-local-first-contacts.md)).
 - Since #47, the landing page shows a closed-signup notice. It has no signup field. The notice says « Nous ne collectons aucune donnée pour l'instant. »
-- Since #68, the homepage describes what `/essayer` does today: import phone and LinkedIn contacts, write a need, see who among those imported contacts can help and why, and who can introduce you at a company named in the request. The fictional example shows one imported contact, with no score and no second-degree path.
+- Since #68, the homepage describes what `/essayer` does today: import phone and LinkedIn contacts, write a need, see who among those imported contacts can help and why, and who can introduce you at a company named in the request. The fictional graph shows Vous, Sara, Amine and Nadia. The ranked result and the draft card show only Sara B., with no score and no second-degree path.
 - Since #69, the `/essayer` header link to `/#beta` says « Les inscriptions ouvrent bientôt ».
 - Design system: https://claude.ai/artifact/45uF2g3EoYxJvm2TaM48VB
 - Sprint team set up: see [Team and sprint workflow](../../TEAM.md)

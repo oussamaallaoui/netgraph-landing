@@ -17,7 +17,7 @@ It's private to the founder's account; ask them to share it if you can't open it
 
 ## Voice
 
-- French, formal *vous*, sentence case. Visible CTAs use a 1.5px SVG arrow, not the character "→". The homepage hero button is « Les inscriptions ouvrent bientôt ». The `/essayer` header link to `/#beta` uses that same label.
+- French, formal *vous*, sentence case. The homepage hero buttons « Les inscriptions ouvrent bientôt » and « Essayer maintenant » use a 1.5px SVG arrow. The nav links « Beta » and « Essayer maintenant » / « Essayer » do not. The `/essayer` header link to `/#beta` says « Les inscriptions ouvrent bientôt ».
 - Lead with the need, then the person, then the introduction.
 - The agent proposes; the person sends: "Rien n'est envoyé sans votre accord".
 - Concrete numbers over superlatives. Label demo data as fictional.
